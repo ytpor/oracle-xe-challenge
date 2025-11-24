@@ -1,0 +1,19 @@
+services:
+   oracle-xe:
+    image : gvenzl/oracle-xe:21-slim
+    volumes:
+      - ./database:/opt/oracle/oradata
+    ports:
+      - '${ORACLE_PORT:-1521}:1521'
+    restart: unless-stopped
+    environment:
+      APP_USER: ${ORACLE_USR}
+      APP_USER_PASSWORD: ${ORACLE_PWD}
+      ORACLE_PASSWORD: ${ORACLE_ROOT_PWD}
+      TZ: ${TIMEZONE:-Asia/Kuala_Lumpur}
+    networks:
+      - nginx-proxy
+
+networks:
+  nginx-proxy:
+    external: true
